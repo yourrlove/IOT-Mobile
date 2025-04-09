@@ -1,0 +1,2 @@
+D:/FaceDetecProject/fe/android/app/.cxx/Debug/45121i6e/x86/CMakeFiles/edit_cache.dir
+D:/FaceDetecProject/fe/android/app/.cxx/Debug/45121i6e/x86/CMakeFiles/rebuild_cache.dir
