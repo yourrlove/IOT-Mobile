@@ -1,16 +1,60 @@
-# fe
+# IOT-Mobile
 
-A new Flutter project.
+Flutter client for the IoT face-registration system, talking to
+[IOT-backend](../IOT-backend).
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Login against the backend; API base URL is read from `.env` (`API_BASE_URL`)
+- Three role-based experiences, each with its own bottom navigation and screens:
+  - **Admin** — home dashboard, manage/create accounts, account details, register images, fetch/list images, history, profile
+  - **Manager** — same management flows scoped to a manager
+  - **Staff** — home, view history, profile
+- Image registration flow with `image_picker`, upload/insert, preview and history
+- Bar charts on the home dashboard (`fl_chart`)
+- Token stored with `flutter_secure_storage`
 
-A few resources to get you started if this is your first Flutter project:
+## Tech stack
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Flutter / Dart · `http` · `flutter_dotenv` · `image_picker` · `flutter_secure_storage` ·
+`fl_chart` · `animate_do` · `page_transition` · `fluttertoast` · `intl`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Getting started
+
+```bash
+flutter pub get
+
+# create a .env in the project root, e.g.:
+# API_BASE_URL=http://<your-backend-host>:<port>
+
+flutter run
+```
+
+The app targets Android, iOS and web (plus Linux desktop scaffolding). See
+`lib/main.dart` for setup — it loads `.env` through `flutter_dotenv`.
+
+## Project layout
+
+```
+lib/
+  main.dart
+  constants/colors.dart
+  components/
+    background.dart
+    bottom_navigator/        wrappers per role (admin, manager, staff)
+  pages/
+    login.dart
+    admin/  manager/  staff/ each role's screens
+  routes/
+    routes.dart              named route table
+    admin/ manager/ staff/   route definitions per role
+```
+
+## Notes
+
+- The repository contains a committed `.env`; rotate the value if needed and keep
+  secrets out of future commits.
+
+## License
+
+MIT
