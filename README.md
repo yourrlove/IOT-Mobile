@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/card.svg" alt="IOT-Mobile + IOT-backend — IoT face registration" width="100%">
-</p>
-
 # IOT-Mobile
 
 Flutter client for the IoT face-registration system, talking to
